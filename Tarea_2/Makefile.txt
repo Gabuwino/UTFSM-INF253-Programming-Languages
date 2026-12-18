@@ -1,0 +1,22 @@
+CC = g++ #Compilador
+CFLAGS = -Wall -Wextra -std=c++11
+
+archivo: FactoryOfNumbers.o Mundo.o Robot.o Manufactura.o
+    $(CC) $(CFLAGS) -o archivo FactoryOfNumbers.o Mundo.o Robot.o Manufactura.o
+
+FactoryOfNumbers.o: FactoryOfNumbers.c Mundo.h Robot.h Manufactura.h
+    $(CC) $(CFLAGS) -c FactoryOfNumbers.c
+
+Mundo.o: Mundo.c Mundo.h Io.h Manufactura.h Robot.h
+    $(CC) $(CFLAGS) -c Mundo.c
+
+Robot.o: Robot.c Mundo.h Io.h Manufactura.h Robot.h
+    $(CC) $(CFLAGS) -c Robot.c
+
+Manufactura.o: Manufactura.c Mundo.h Io.h Manufactura.h Robot.h
+    $(CC) $(CFLAGS) -c Manufactura.c
+
+clean:
+    rm -f *.o archivo
+run:
+    ./archivo
